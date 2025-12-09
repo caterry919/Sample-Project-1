@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Savings Calculator | Human-I-T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">💻</span>
+                <span class="logo-text">Human-I-T</span>
+            </div>
+            <h1>Donation Savings Calculator</h1>
+            <p class="subtitle">Estimate your tax savings and cost reductions from donating technology</p>
+        </header>
+
+        <div class="disclaimer-banner">
+            <span class="disclaimer-icon">ℹ️</span>
+            <p><strong>Important:</strong> All calculations are estimates based on IRS depreciation schedules and average ITAD industry costs. Actual savings may vary. Please consult with a tax professional for accurate deduction amounts.</p>
+        </div>
+
+        <main class="calculator">
+            <section class="input-section">
+                <h2>Your Location</h2>
+                <div class="form-group">
+                    <label for="zipCode">ZIP Code</label>
+                    <input type="text" id="zipCode" placeholder="Enter ZIP code" maxlength="5" pattern="[0-9]{5}">
+                    <p class="helper-text">Used to estimate local ITAD service costs (NIST 2025 regional data)</p>
+                </div>
+            </section>
+
+            <section class="input-section">
+                <h2>Laptops</h2>
+                <div class="device-inputs">
+                    <div class="form-group">
+                        <label for="laptopQty">Quantity</label>
+                        <input type="number" id="laptopQty" min="0" value="0" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="laptopYear">Manufacturing Year</label>
+                        <select id="laptopYear">
+                            <option value="">Select year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="laptopValue">Original Value (per unit)</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix">$</span>
+                            <input type="number" id="laptopValue" min="0" value="1000" placeholder="1000">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="input-section">
+                <h2>Desktops</h2>
+                <div class="device-inputs">
+                    <div class="form-group">
+                        <label for="desktopQty">Quantity</label>
+                        <input type="number" id="desktopQty" min="0" value="0" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="desktopYear">Manufacturing Year</label>
+                        <select id="desktopYear">
+                            <option value="">Select year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="desktopValue">Original Value (per unit)</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix">$</span>
+                            <input type="number" id="desktopValue" min="0" value="800" placeholder="800">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="input-section">
+                <h2>Networking Equipment</h2>
+                <div class="device-inputs">
+                    <div class="form-group">
+                        <label for="networkQty">Quantity</label>
+                        <input type="number" id="networkQty" min="0" value="0" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="networkYear">Manufacturing Year</label>
+                        <select id="networkYear">
+                            <option value="">Select year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="networkValue">Original Value (per unit)</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix">$</span>
+                            <input type="number" id="networkValue" min="0" value="500" placeholder="500">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <button type="button" id="calculateBtn" class="calculate-btn">
+                Calculate Estimated Savings
+            </button>
+        </main>
+
+        <section id="results" class="results hidden">
+            <h2>Your Estimated Savings</h2>
+
+            <div class="results-grid">
+                <div class="result-card tax-deduction">
+                    <div class="result-icon">📋</div>
+                    <h3>Tax Deductible Amount</h3>
+                    <p class="result-value" id="taxDeduction">$0</p>
+                    <p class="result-detail">Based on IRS MACRS depreciation (5-year property)</p>
+                </div>
+
+                <div class="result-card itad-savings">
+                    <div class="result-icon">💰</div>
+                    <h3>ITAD Cost Savings</h3>
+                    <p class="result-value" id="itadSavings">$0</p>
+                    <p class="result-detail">Cost avoided by not using for-profit ITAD services</p>
+                </div>
+
+                <div class="result-card total-savings">
+                    <div class="result-icon">🎯</div>
+                    <h3>Total Estimated Benefit</h3>
+                    <p class="result-value" id="totalSavings">$0</p>
+                    <p class="result-detail">Combined tax benefit + cost savings</p>
+                </div>
+            </div>
+
+            <div class="breakdown-section">
+                <h3>Calculation Breakdown</h3>
+                <div id="breakdownContent" class="breakdown-content">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="methodology-section">
+                <h3>How We Calculate</h3>
+                <div class="methodology-grid">
+                    <div class="methodology-item">
+                        <h4>Tax Deduction</h4>
+                        <p>We use the IRS Modified Accelerated Cost Recovery System (MACRS) depreciation schedule for 5-year property (computers and peripheral equipment). The deductible value is calculated based on the asset's remaining book value after depreciation.</p>
+                    </div>
+                    <div class="methodology-item">
+                        <h4>ITAD Cost Savings</h4>
+                        <p>Based on NIST 2025 regional data for IT Asset Disposition services. Costs vary by ZIP code region and include secure data destruction, logistics, and compliance certification.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-disclaimer">
+                <h4>Disclaimer</h4>
+                <p>This calculator provides <strong>estimates only</strong> and should not be considered tax, legal, or financial advice. All figures are approximations based on:</p>
+                <ul>
+                    <li>IRS Publication 946 MACRS depreciation schedules for 5-year property</li>
+                    <li>NIST 2025 regional averages for ITAD service costs</li>
+                    <li>Industry standard fair market value assessments</li>
+                </ul>
+                <p>Actual tax benefits depend on your specific tax situation, including your tax bracket, business structure, and applicable state laws. <strong>Please consult with a qualified tax professional</strong> before making donation decisions based on these estimates.</p>
+                <p>Human-I-T makes no guarantees regarding the accuracy of these calculations or the actual tax benefits you may receive.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Human-I-T. Bridging the digital divide through technology reuse.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
