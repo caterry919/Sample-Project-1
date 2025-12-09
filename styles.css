@@ -11,7 +11,8 @@
     --primary-light: #3b82f6;
     --secondary-color: #10b981;
     --secondary-dark: #059669;
-    --accent-color: #f59e0b;
+    --accent-color: #8b5cf6;
+    --impact-color: #ec4899;
     --text-primary: #1f2937;
     --text-secondary: #6b7280;
     --text-light: #9ca3af;
@@ -80,20 +81,52 @@ body {
     font-size: 28px;
     font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+    line-height: 1.2;
 }
 
 @media (min-width: 768px) {
     .header h1 {
-        font-size: 36px;
+        font-size: 40px;
     }
 }
 
 .subtitle {
     font-size: 16px;
     color: var(--text-secondary);
-    max-width: 500px;
+    max-width: 600px;
     margin: 0 auto;
+    line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+    .subtitle {
+        font-size: 18px;
+    }
+}
+
+/* Impact Banner */
+.impact-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #10b981;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.impact-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.impact-banner p {
+    font-size: 15px;
+    color: #065f46;
+    margin: 0;
+    line-height: 1.5;
 }
 
 /* Disclaimer Banner */
@@ -246,7 +279,7 @@ body {
     font-size: 18px;
     font-weight: 600;
     color: white;
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark) 100%);
     border: none;
     border-radius: var(--radius-lg);
     cursor: pointer;
@@ -305,7 +338,7 @@ body {
 .results-grid {
     display: grid;
     gap: 16px;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 @media (min-width: 768px) {
@@ -333,14 +366,14 @@ body {
     background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
 }
 
-.result-card.itad-savings {
+.result-card.resale-value {
     border-color: #d1fae5;
     background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
 }
 
-.result-card.total-savings {
-    border-color: #fef3c7;
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+.result-card.total-impact {
+    border-color: #e9d5ff;
+    background: linear-gradient(135deg, #faf5ff 0%, #e9d5ff 100%);
 }
 
 .result-icon {
@@ -367,17 +400,43 @@ body {
     color: var(--primary-color);
 }
 
-.itad-savings .result-value {
+.resale-value .result-value {
     color: var(--secondary-color);
 }
 
-.total-savings .result-value {
-    color: #d97706;
+.total-impact .result-value {
+    color: var(--accent-color);
 }
 
 .result-detail {
     font-size: 12px;
     color: var(--text-light);
+}
+
+/* Impact Message */
+.impact-message {
+    background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
+    border: 2px solid #d946ef;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.impact-message p {
+    font-size: 16px;
+    color: #86198f;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.impact-message strong {
+    font-weight: 700;
+}
+
+.impact-message .highlight {
+    color: #c026d3;
+    font-weight: 700;
 }
 
 /* Breakdown Section */
@@ -418,10 +477,18 @@ body {
     padding: 12px 20px;
 }
 
+.breakdown-item.subtotal.tax-subtotal {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.breakdown-item.subtotal.resale-subtotal {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+}
+
 .breakdown-item.total {
     font-weight: 700;
     font-size: 16px;
-    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    background: linear-gradient(135deg, #faf5ff 0%, #e9d5ff 100%);
     margin: 8px -20px -20px;
     padding: 16px 20px;
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
@@ -438,7 +505,17 @@ body {
 
 .breakdown-item.total .breakdown-label,
 .breakdown-item.total .breakdown-value {
-    color: #92400e;
+    color: #6b21a8;
+}
+
+.breakdown-item.subtotal.tax-subtotal .breakdown-label,
+.breakdown-item.subtotal.tax-subtotal .breakdown-value {
+    color: #1e40af;
+}
+
+.breakdown-item.subtotal.resale-subtotal .breakdown-label,
+.breakdown-item.subtotal.resale-subtotal .breakdown-value {
+    color: #065f46;
 }
 
 /* Methodology Section */
@@ -520,7 +597,8 @@ body {
 .footer-disclaimer li {
     font-size: 13px;
     color: var(--text-secondary);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    line-height: 1.5;
 }
 
 .footer-bottom {
